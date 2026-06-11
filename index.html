@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>工位摸鱼日志</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="screen-menu" class="screen active">
+  <div class="menu-bg"></div>
+  <div class="menu-desktop">
+    <div class="menu-header">
+      <div class="menu-title">工位摸鱼日志</div>
+      <div class="menu-subtitle">把压力变烟花</div>
+    </div>
+    <div class="mode-cards">
+      <div class="mode-card" data-mode="shred">
+        <div class="mode-icon">🗂️</div>
+        <div class="mode-name">碎碎平安</div>
+        <div class="mode-desc">划掉烦人的"紧急需求"</div>
+      </div>
+      <div class="mode-card" data-mode="catch">
+        <div class="mode-icon">🥧</div>
+        <div class="mode-name">画饼充饥</div>
+        <div class="mode-desc">接住大饼，变成真金币</div>
+      </div>
+      <div class="mode-card" data-mode="meditate">
+        <div class="mode-icon">😺</div>
+        <div class="mode-name">工位冥想</div>
+        <div class="mode-desc">拉上窗帘，没人找你</div>
+      </div>
+      <div class="mode-card" data-mode="kegel">
+        <div class="mode-icon">🔄</div>
+        <div class="mode-name">提肛运动</div>
+        <div class="mode-desc">吸气，憋气，呼气的节奏</div>
+      </div>
+    </div>
+    <div class="menu-footer">
+      <button class="footer-btn" id="btn-achievements">🏆 <span class="badge-count" id="ach-badge">0</span></button>
+      <button class="footer-btn" id="btn-complaints">💬</button>
+      <button class="footer-btn" id="btn-report">📋</button>
+      <button class="footer-btn" id="btn-reset-name">✏️</button>
+      <button class="footer-btn" id="btn-reset-data">🗑️</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-game" class="screen">
+  <canvas id="game-canvas"></canvas>
+  <div id="game-hud">
+    <button id="game-back" class="hud-btn">← 摸鱼</button>
+    <div id="game-hud-center">
+      <span id="game-score-label">得分</span>
+      <span id="game-score">0</span>
+    </div>
+    <div id="game-timer">60</div>
+  </div>
+  <div id="game-overlay" class="hidden">
+    <div class="overlay-content">
+      <div id="overlay-title">时间到！</div>
+      <div id="overlay-stats"></div>
+      <button id="overlay-replay" class="btn-primary">再来一局</button>
+      <button id="overlay-menu" class="btn-secondary">回工位</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-achievements" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <span>🏆 带薪摸鱼成就</span>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="achievements-list"></div>
+  </div>
+</div>
+
+<div id="modal-complaints" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <span>💬 吐槽弹幕墙</span>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="complaint-form">
+        <textarea id="complaint-input" placeholder="匿名吐槽一句职场破事…你的吐槽会变成其他玩家游戏里的可击碎道具" maxlength="100"></textarea>
+        <button id="complaint-submit" class="btn-primary">发射吐槽 🚀</button>
+      </div>
+      <div class="complaint-divider">—— 别人的吐槽 ——</div>
+      <div id="complaints-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-report" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content report-content">
+    <div class="modal-header">
+      <span>📋 今日摸鱼报告</span>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="report-body"></div>
+  </div>
+</div>
+
+<div id="modal-custom-name" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <span>✏️ 自定义消除对象</span>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px;font-size:14px;color:#666;">把让你心烦的东西命名，在游戏里把它们炸成烟花 🎆</p>
+      <div id="custom-name-inputs">
+        <div class="name-row"><input class="custom-name-input" placeholder="例如：周一的大会" maxlength="20" /></div>
+        <div class="name-row"><input class="custom-name-input" placeholder="例如：改了5次的PPT" maxlength="20" /></div>
+        <div class="name-row"><input class="custom-name-input" placeholder="例如：老板的画饼" maxlength="20" /></div>
+        <div class="name-row"><input class="custom-name-input" placeholder="例如：已读不回的Msg" maxlength="20" /></div>
+      </div>
+      <button id="custom-name-save" class="btn-primary" style="margin-top:12px;">保存 ✅</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/modes/shred.js"></script>
+<script src="js/modes/catch.js"></script>
+<script src="js/modes/meditate.js"></script>
+<script src="js/modes/kegel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
